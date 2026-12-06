@@ -6,7 +6,7 @@ The current state of the MegaCD savestate core and its modified Main. Unofficial
 
 | Core | Main for disc images (`MiSTer`) | Main for a real CD drive (`MiSTer_Physical-CD`) |
 |---|---|---|
-| [v0.1.1](https://github.com/Bruc3Dev573/MegaCD_MiSTer/releases/tag/v0.1.1) | [20261203-megacd-savestates-r10](https://github.com/Bruc3Dev573/Main_MiSTer/releases/tag/20261203-megacd-savestates-r10) | [v2.11.0-megacd-savestates-r11](https://github.com/Bruc3Dev573/Main_MiSTer_Physical_Disc/releases/tag/v2.11.0-megacd-savestates-r11) |
+| [v0.1.1](https://github.com/Bruc3Dev573/MegaCD_MiSTer/releases/tag/v0.1.1) | [20261203-megacd-savestates-r10](https://github.com/Bruc3Dev573/Main_MiSTer/releases/tag/20261203-megacd-savestates-r10) | [v2.11.0-megacd-savestates-r12](https://github.com/Bruc3Dev573/Main_MiSTer_Physical_Disc/releases/tag/v2.11.0-megacd-savestates-r12) |
 
 Use the core and a Main of the same row together: some fixes are split between the two. How to install them: [MiSTer-savestates](README.md#install).
 
@@ -55,7 +55,7 @@ CD drive and disc data:
 - The drive does not take the command the console repeats every 1/75 of a second for a new play or seek (r3).
 - Data sectors are sent whole: sync bytes (r3) and error-correction bytes (r6).
 - The drive reports each sector's position about 3 ms after the sector, and keeps its 75 reports a second steady when Main is briefly busy (r7).
-- When a game unpauses its CD music, the music no longer skips about 10 ms after it restarts, and during an audio pregap or a pause the drive sends silence (r10). The Physical Disc build sends silence from r11 and does not have the unpause fix yet.
+- When a game unpauses its CD music, the music no longer skips about 10 ms after it restarts (r10, Physical Disc r12), and during an audio pregap or a pause the drive sends silence (r10, Physical Disc r11).
 
 These also help the official MegaCD core:
 
@@ -73,7 +73,7 @@ On MiSTer, from disc images, before each release: krikzz's mcd-verificator and i
 
 | Core | Date | Main | What changed |
 |---|---|---|---|
-| [v0.1.1](https://github.com/Bruc3Dev573/MegaCD_MiSTer/releases/tag/v0.1.1) | 2026-11-05 | r9, r10, PD r10, PD r11 | A load also brings back the CD subcode buffer, font registers, pending timer writes, sprite flags, interlace field and a sound CPU register. Physical Disc Main r10: latest Physical Disc Support fixes. Physical Disc Main r11 (2026-11-24): Physical Disc Support v2.11.0. Main r10 (2026-12-06): official Main 20261203; CD music no longer skips after an unpause; silence in a pregap or a pause |
+| [v0.1.1](https://github.com/Bruc3Dev573/MegaCD_MiSTer/releases/tag/v0.1.1) | 2026-11-05 | r9, r10, PD r10, PD r11, PD r12 | A load also brings back the CD subcode buffer, font registers, pending timer writes, sprite flags, interlace field and a sound CPU register. Physical Disc Main r10: latest Physical Disc Support fixes. Physical Disc Main r11 (2026-11-24): Physical Disc Support v2.11.0. Main r10 (2026-12-06): official Main 20261203; CD music no longer skips after an unpause; silence in a pregap or a pause. Physical Disc Main r12 (2026-12-06): the same unpause fix |
 | [v0.1.0](https://github.com/Bruc3Dev573/MegaCD_MiSTer/releases/tag/v0.1.0) | 2026-10-24 | r8, r9 | First stable release: Dune no longer stuck after a save or load; no CD pause while a slot is written. Main r9: two saves in a row to one slot no longer mix |
 | [v0.1.0-pre9](https://github.com/Bruc3Dev573/MegaCD_MiSTer/releases/tag/v0.1.0-pre9) | 2026-10-22 | r7 | CD drive timing closer to the real console |
 | [v0.1.0-pre8](https://github.com/Bruc3Dev573/MegaCD_MiSTer/releases/tag/v0.1.0-pre8) | 2026-10-20 | r6 | FM chip state saved; data sectors with error-correction bytes |
